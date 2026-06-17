@@ -6,8 +6,7 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 @SpringBootApplication
 public class TransferApplication {
 
-	static void main(String[] args) {
-		SpringApplication.run(TransferApplication.class, args);
-	}
-
+  static void main(String[] args) {
+    SpringApplication.run(TransferApplication.class, args);
+  }
 }

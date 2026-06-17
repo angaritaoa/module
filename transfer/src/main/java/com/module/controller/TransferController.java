@@ -24,7 +24,9 @@ public class TransferController {
     }
 
     @GetMapping("/accounts")
-    public Iterable<Account> getAllAccounts(@RequestParam(required = false) String name) {
+    public Iterable<Account> getAllAccounts(
+        @RequestParam(required = false) String name
+    ) {
         if (name == null) {
             return transferService.getAllAccounts();
         } else {

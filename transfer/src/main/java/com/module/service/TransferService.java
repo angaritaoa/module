@@ -3,37 +3,41 @@ package com.module.service;
 import com.module.exception.AccountNotFoundException;
 import com.module.model.Account;
 import com.module.repository.AccountRepository;
+import java.math.BigDecimal;
+import java.util.List;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.math.BigDecimal;
-import java.util.List;
-
 @Service
 public class TransferService {
-    private final AccountRepository accountRepository;
 
-    public TransferService(AccountRepository accountRepository) {
-        this.accountRepository = accountRepository;
-    }
+  private final AccountRepository accountRepository;
 
-    @Transactional
-    public void transferMoney(long idSender, long idReceiver, BigDecimal amount) {
-        Account sender = accountRepository.findById(idSender).orElseThrow(AccountNotFoundException::new);
-        Account receiver = accountRepository.findById(idReceiver).orElseThrow(AccountNotFoundException::new);
+  public TransferService(AccountRepository accountRepository) {
+    this.accountRepository = accountRepository;
+  }
 
-        BigDecimal senderNewAmount = sender.getAmount().subtract(amount);
-        BigDecimal receiverNewAmount = receiver.getAmount().add(amount);
+  @Transactional
+  public void transferMoney(long idSender, long idReceiver, BigDecimal amount) {
+    Account sender = accountRepository
+      .findById(idSender)
+      .orElseThrow(AccountNotFoundException::new);
+    Account receiver = accountRepository
+      .findById(idReceiver)
+      .orElseThrow(AccountNotFoundException::new);
 
-        accountRepository.changeAmount(idSender, senderNewAmount);
-        accountRepository.changeAmount(idReceiver, receiverNewAmount);
-    }
+    BigDecimal senderNewAmount = sender.getAmount().subtract(amount);
+    BigDecimal receiverNewAmount = receiver.getAmount().add(amount);
 
-    public Iterable<Account> getAllAccounts() {
-        return accountRepository.findAll();
-    }
+    accountRepository.changeAmount(idSender, senderNewAmount);
+    accountRepository.changeAmount(idReceiver, receiverNewAmount);
+  }
 
-    public List<Account> findAccountsByName(String name) {
-        return accountRepository.findAccountsByName(name);
-    }
+  public Iterable<Account> getAllAccounts() {
+    return accountRepository.findAll();
+  }
+
+  public List<Account> findAccountsByName(String name) {
+    return accountRepository.findAccountsByName(name);
+  }
 }
